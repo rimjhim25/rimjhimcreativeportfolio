@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c0c0e" />
+  <meta name="description"
+    content="Rimjhim Chauhan — Short-form video editor and visual creative. Reels, talking-head edits, product promos, social carousels, and event collateral." />
+  <title>Rimjhim Chauhan — Video Editor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top sticky header with timeline scroll progress -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="wordmark" href="#home" aria-label="Rimjhim Chauhan home">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span>Rimjhim Chauhan</span>
+      </a>
+
+      <span class="header-tc mono" id="scrollTimecode" aria-hidden="true">TC 00:00:00</span>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
+        aria-controls="navLinks">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="navLinks" aria-label="Primary navigation">
+        <a href="#reels">Reels</a>
+        <a href="#process">Process</a>
+        <a href="#design">Carousels &amp; Print</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Hire Me</a>
+      </nav>
+    </div>
+    <div class="timeline-track" aria-hidden="true">
+      <div class="timeline-fill" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO: Live reel audition + concise editor pitch -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-line hero-enter" style="--d: 0ms">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Open for video editing roles &amp; freelance</span>
+          </div>
+
+          <h1 class="hero-title hero-enter" style="--d: 90ms">
+            <span class="line">Video editor</span>
+            <span class="line">for reels, brands</span>
+            <span class="line">&amp; <em>sharp cuts.</em></span>
+          </h1>
+
+          <p class="hero-lead hero-enter" style="--d: 180ms">
+            I edit short-form vertical content built for retention — talking-head advisor reels, product teasers, retail
+            promos, and social-first carousels.
+          </p>
+
+          <div class="hero-actions hero-enter" style="--d: 260ms">
+            <a class="btn btn-primary" href="#reels">
+              <span>Watch reels</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+              </svg>
+            </a>
+            <button class="btn btn-ghost" type="button" id="heroCopyEmail" data-copy="rimjhim.chauhan.st@gmail.com">
+              <span>Copy email</span>
+            </button>
+          </div>
+
+          <dl class="hero-specs hero-enter" style="--d: 340ms">
+            <div>
+              <dt class="mono">04</dt>
+              <dd>Vertical Reels</dd>
+            </div>
+            <div>
+              <dt class="mono">12</dt>
+              <dd>Carousel Slides</dd>
+            </div>
+            <div>
+              <dt class="mono">02</dt>
+              <dd>Event Brochures</dd>
+            </div>
+            <div>
+              <dt class="mono">9:16</dt>
+              <dd>30–60 FPS Export</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Real playable reel preview frame with switcher -->
+        <div class="hero-stage hero-enter" style="--d: 160ms">
+          <div class="stage-meta mono">
+            <span id="stageLabel">PREVIEW · REEL 01</span>
+            <span id="stageSpec">00:32 · 30 FPS</span>
+          </div>
+
+          <button class="hero-reel-frame" id="heroReelBtn" type="button" aria-label="Play Reel 01 in video player">
+            <span class="vf vf-tl" aria-hidden="true"></span>
+            <span class="vf vf-tr" aria-hidden="true"></span>
+            <span class="vf vf-bl" aria-hidden="true"></span>
+            <span class="vf vf-br" aria-hidden="true"></span>
+
+            <img id="heroReelPoster" src="assets/thumbs/reel-01.jpg"
+              alt="Preview frame from Reel 01: Talking-head creator edit" width="720" height="1280" />
+            <div class="hero-reel-scrim"></div>
+
+            <div class="hero-reel-play" aria-hidden="true">
+              <svg width="20" height="22" viewBox="0 0 20 22" fill="none">
+                <path d="M2 1.5L18.5 11L2 20.5V1.5Z" fill="currentColor" />
+              </svg>
+            </div>
+
+            <div class="hero-reel-caption">
+              <span class="mono" id="stageCategory">Talking-Head Edit</span>
+              <strong id="stageTitle">Creator Hook &amp; Caption Cut</strong>
+            </div>
+          </button>
+
+          <div class="stage-switcher" role="tablist" aria-label="Select featured reel preview">
+            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-reel-index="0">
+              <span class="mono">01</span>
+              <span>Hook Cut</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-reel-index="1">
+              <span class="mono">02</span>
+              <span>Retail</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-reel-index="2">
+              <span class="mono">03</span>
+              <span>Explainer</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-reel-index="3">
+              <span class="mono">04</span>
+              <span>Product</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle discipline marquee -->
+      <div class="marquee" aria-label="Editing specialties">
+        <div class="marquee-track">
+          <span>Short-Form Editing</span><span class="sep">—</span>
+          <span>Talking-Head Cutdowns</span><span class="sep">—</span>
+          <span>Kinetic Captions</span><span class="sep">—</span>
+          <span>Product &amp; Retail Reels</span><span class="sep">—</span>
+          <span>Pacing &amp; Music Sync</span><span class="sep">—</span>
+          <span>Instagram Carousels</span><span class="sep">—</span>
+          <span>Event Collateral</span><span class="sep">—</span>
+          <span>Short-Form Editing</span><span class="sep">—</span>
+          <span>Talking-Head Cutdowns</span><span class="sep">—</span>
+          <span>Kinetic Captions</span><span class="sep">—</span>
+          <span>Product &amp; Retail Reels</span><span class="sep">—</span>
+          <span>Pacing &amp; Music Sync</span><span class="sep">—</span>
+          <span>Instagram Carousels</span><span class="sep">—</span>
+          <span>Event Collateral</span><span class="sep">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: SELECTED REELS -->
+    <section class="section reels-section" id="reels">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow mono">01 / Selected Reels</p>
+            <h2>Short-form work,<br /><em>cut for vertical.</em></h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter reels by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+              All <span class="mono">04</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="talking-head" role="tab" aria-selected="false">
+              Talking-Head <span class="mono">02</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="product" role="tab" aria-selected="false">
+              Product &amp; Retail <span class="mono">02</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="reels-grid" id="reelsGrid">
+          <!-- Reel 01 -->
+          <article class="reel-card reveal" data-category="talking-head" data-reel-index="0">
+            <button class="reel-media" type="button" data-open-reel="0"
+              aria-label="Play Reel 01: Creator Hook and Caption Cut">
+              <span class="vf vf-tl" aria-hidden="true"></span>
+              <span class="vf vf-tr" aria-hidden="true"></span>
+              <span class="vf vf-bl" aria-hidden="true"></span>
+              <span class="vf vf-br" aria-hidden="true"></span>
+              <img src="assets/thumbs/reel-01.jpg" alt="Frame from Creator Hook and Caption Cut reel" loading="lazy"
+                width="720" height="1280" />
+              <div class="reel-scrim"></div>
+              <span class="reel-play-btn" aria-hidden="true">
+                <svg width="18" height="20" viewBox="0 0 20 22" fill="none">
+                  <path d="M2 1.5L18.5 11L2 20.5V1.5Z" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="reel-badge mono">00:32</span>
+              <span class="reel-fps mono">30 FPS</span>
+            </button>
+            <div class="reel-info">
+              <div class="reel-title-row">
+                <h3>Creator Hook &amp; Caption Cut</h3>
+                <span class="mono muted">01</span>
+              </div>
+              <p class="reel-sub">Talking-head edit with bold highlighted subtitles, clean punch-ins, and hook-first
+                pacing.</p>
+              <div class="reel-tags mono">
+                <span>Talking-Head</span>
+                <span>Captions</span>
+                <span>9:16</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Reel 02 -->
+          <article class="reel-card reveal" data-category="product" data-reel-index="1">
+            <button class="reel-media" type="button" data-open-reel="1"
+              aria-label="Play Reel 02: Jewelry Store Presenter Promo">
+              <span class="vf vf-tl" aria-hidden="true"></span>
+              <span class="vf vf-tr" aria-hidden="true"></span>
+              <span class="vf vf-bl" aria-hidden="true"></span>
+              <span class="vf vf-br" aria-hidden="true"></span>
+              <img src="assets/thumbs/reel-02.jpg" alt="Frame from Jewelry Store Presenter Promo reel" loading="lazy"
+                width="720" height="1280" />
+              <div class="reel-scrim"></div>
+              <span class="reel-play-btn" aria-hidden="true">
+                <svg width="18" height="20" viewBox="0 0 20 22" fill="none">
+                  <path d="M2 1.5L18.5 11L2 20.5V1.5Z" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="reel-badge mono">00:35</span>
+              <span class="reel-fps mono">60 FPS</span>
+            </button>
+            <div class="reel-info">
+              <div class="reel-title-row">
+                <h3>Jewelry Store Presenter Promo</h3>
+                <span class="mono muted">02</span>
+              </div>
+              <p class="reel-sub">Small-business retail intro pairing on-camera pitch with synced captions and product
+                tray reveal.</p>
+              <div class="reel-tags mono">
+                <span>Retail</span>
+                <span>Subtitles</span>
+                <span>9:16</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Reel 03 -->
+          <article class="reel-card reveal" data-category="talking-head" data-reel-index="2">
+            <button class="reel-media" type="button" data-open-reel="2"
+              aria-label="Play Reel 03: Desk-Side Explainer Edit">
+              <span class="vf vf-tl" aria-hidden="true"></span>
+              <span class="vf vf-tr" aria-hidden="true"></span>
+              <span class="vf vf-bl" aria-hidden="true"></span>
+              <span class="vf vf-br" aria-hidden="true"></span>
+              <img src="assets/thumbs/reel-03.jpg" alt="Frame from Desk-Side Explainer Edit reel" loading="lazy"
+                width="720" height="1280" />
+              <div class="reel-scrim"></div>
+              <span class="reel-play-btn" aria-hidden="true">
+                <svg width="18" height="20" viewBox="0 0 20 22" fill="none">
+                  <path d="M2 1.5L18.5 11L2 20.5V1.5Z" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="reel-badge mono">01:23</span>
+              <span class="reel-fps mono">60 FPS</span>
+            </button>
+            <div class="reel-info">
+              <div class="reel-title-row">
+                <h3>Desk-Side Explainer Edit</h3>
+                <span class="mono muted">03</span>
+              </div>
+              <p class="reel-sub">Longer-form vertical advisory cut paced around spoken cadence to keep viewer focus to
+                the close.</p>
+              <div class="reel-tags mono">
+                <span>Long-Form</span>
+                <span>Pacing</span>
+                <span>9:16</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Reel 04 -->
+          <article class="reel-card reveal" data-category="product" data-reel-index="3">
+            <button class="reel-media" type="button" data-open-reel="3"
+              aria-label="Play Reel 04: Bracelet Product Teaser">
+              <span class="vf vf-tl" aria-hidden="true"></span>
+              <span class="vf vf-tr" aria-hidden="true"></span>
+              <span class="vf vf-bl" aria-hidden="true"></span>
+              <span class="vf vf-br" aria-hidden="true"></span>
+              <img src="assets/thumbs/reel-04.jpg" alt="Frame from Bracelet Product Teaser reel" loading="lazy"
+                width="720" height="1280" />
+              <div class="reel-scrim"></div>
+              <span class="reel-play-btn" aria-hidden="true">
+                <svg width="18" height="20" viewBox="0 0 20 22" fill="none">
+                  <path d="M2 1.5L18.5 11L2 20.5V1.5Z" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="reel-badge mono">00:14</span>
+              <span class="reel-fps mono">60 FPS</span>
+            </button>
+            <div class="reel-info">
+              <div class="reel-title-row">
+                <h3>Bracelet Product Teaser</h3>
+                <span class="mono muted">04</span>
+              </div>
+              <p class="reel-sub">Snappy 14-second close-up product showcase with centered hook overlay for jewelry
+                social feeds.</p>
+              <div class="reel-tags mono">
+                <span>Product</span>
+                <span>Hook Text</span>
+                <span>9:16</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: EDITING WORKFLOW -->
+    <section class="section process-section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow mono">02 / Editing Workflow</p>
+            <h2>Built on rhythm,<br /><em>not clutter.</em></h2>
+          </div>
+          <p class="section-desc">Every edit starts with what the viewer needs in the first two seconds — then strips
+            everything that slows the story down.</p>
+        </div>
+
+        <div class="timeline-board reveal" id="timelineBoard">
+          <div class="timeline-playhead-rail" aria-hidden="true">
+            <div class="timeline-playhead-bar"></div>
+          </div>
+
+          <div class="process-grid">
+            <div class="process-step">
+              <span class="step-tc mono">00:00 — IN</span>
+              <h3>Ingest &amp; Hook</h3>
+              <p>Review raw footage, trim filler and dead air, and lock an opening beat that earns the next swipe.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-tc mono">00:03 — CUT</span>
+              <h3>Structure &amp; Pace</h3>
+              <p>Shape jump cuts, B-roll timing, and speech rhythm so every frame advances the point cleanly.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-tc mono">00:22 — GFX</span>
+              <h3>Captions &amp; Framing</h3>
+              <p>Add readable kinetic subtitles, emphasis words, and safe-zone-checked text overlays for mobile.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-tc mono">00:35 — OUT</span>
+              <h3>Export &amp; Feedback</h3>
+              <p>Deliver crisp 9:16 vertical masters ready for Instagram Reels, Shorts, and rapid revision rounds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: CAROUSELS, PANORAMIC STRIP & BROCHURES (WARM PAPER BAND) -->
+    <section class="section paper-section" id="design">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow mono">03 / Carousels &amp; Print</p>
+            <h2>Beyond the<br /><em>video timeline.</em></h2>
+          </div>
+          <p class="section-desc">Scrapbook-style Instagram carousels, a seamless 5-panel panoramic strip, and
+            multi-page college event brochures.</p>
+        </div>
+
+        <!-- Seamless 5-panel Panoramic Carousel -->
+        <div class="pano-block reveal">
+          <div class="block-bar">
+            <div>
+              <span class="mono label-tag">PANORAMIC CAROUSEL · 5400 × 1080</span>
+              <h3>Navratri Vibes — Seamless 5-Panel Strip</h3>
+            </div>
+            <div class="pano-controls">
+              <span class="mono" id="panoCounter">PANEL 01 / 05</span>
+              <button type="button" class="icon-btn" id="panoPrev" aria-label="Scroll panoramic strip left">←</button>
+              <button type="button" class="icon-btn" id="panoNext" aria-label="Scroll panoramic strip right">→</button>
+              <button type="button" class="btn btn-paper-sm"
+                data-open-lightbox="assets/images/NAVRATRII_20261219_151208_0000.png"
+                data-caption="Navratri Vibes — Seamless 5-panel Instagram carousel (5400 × 1080 px)">
+                Full view
+              </button>
+            </div>
+          </div>
+
+          <div class="pano-viewport" id="panoViewport" tabindex="0"
+            aria-label="Horizontally scrollable seamless 5-panel Navratri carousel">
+            <img src="assets/thumbs/NAVRATRII_20261219_151208_0000.jpg"
+              alt="Navratri Vibes seamless 5-panel Instagram carousel featuring bilingual Devanagari typography, florals, and collage cutouts"
+              width="2700" height="540" loading="lazy" draggable="false" />
+          </div>
+          <p class="drag-hint mono">Drag, scroll sideways, or use arrows to pan across all 5 seamless slides</p>
+        </div>
+
+        <!-- Interactive Carousel Decks -->
+        <div class="decks-grid">
+          <!-- Deck 01: Diwali Scrapbook (7 slides, 4:5) -->
+          <article class="deck-card reveal" data-deck="diwali">
+            <div class="deck-stage aspect-4x5">
+              <img class="deck-img" src="assets/thumbs/1_20261219_151236_0000.jpg"
+                alt="Little Dump Diwali scrapbook carousel slide 1 of 7" width="900" height="1125" loading="lazy" />
+              <button type="button" class="deck-nav prev" aria-label="Previous Diwali carousel slide">←</button>
+              <button type="button" class="deck-nav next" aria-label="Next Diwali carousel slide">→</button>
+              <span class="deck-count mono">01 / 07</span>
+              <button type="button" class="deck-expand mono"
+                aria-label="Open full-resolution Diwali carousel slide">Expand ↗</button>
+            </div>
+            <div class="deck-dots" aria-label="Select Diwali carousel slide"></div>
+            <div class="deck-meta">
+              <div>
+                <h3>Little Dump — Diwali Scrapbook</h3>
+                <p>7-slide editorial collage mixing cutout typography, wax seals, hand-drawn borders, and storytelling
+                  captions.</p>
+              </div>
+              <span class="mono spec-pill">4:5 · 1080×1350</span>
+            </div>
+          </article>
+
+          <!-- Deck 02: Bookstore & Mall Dump (4 slides, 9:16) -->
+          <article class="deck-card reveal" data-deck="dump">
+            <div class="deck-stage aspect-9x16">
+              <img class="deck-img" src="assets/thumbs/4_20261219_151555_0003.jpg"
+                alt="Editorial lifestyle dump carousel slide 1 of 4" width="900" height="1600" loading="lazy" />
+              <button type="button" class="deck-nav prev" aria-label="Previous lifestyle carousel slide">←</button>
+              <button type="button" class="deck-nav next" aria-label="Next lifestyle carousel slide">→</button>
+              <span class="deck-count mono">01 / 04</span>
+              <button type="button" class="deck-expand mono"
+                aria-label="Open full-resolution lifestyle carousel slide">Expand ↗</button>
+            </div>
+            <div class="deck-dots" aria-label="Select lifestyle carousel slide"></div>
+            <div class="deck-meta">
+              <div>
+                <h3>Bookstore &amp; Mall Day — Vertical Dump</h3>
+                <p>4-slide 9:16 story carousel pairing ripped paper textures, Spotify card inserts, film-strip borders,
+                  and halftone dots.</p>
+              </div>
+              <span class="mono spec-pill">9:16 · 1080×1920</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Print & Event Brochures -->
+        <div class="brochures-block reveal">
+          <div class="block-bar">
+            <div>
+              <span class="mono label-tag">PRINT &amp; EVENT COLLATERAL · PDF</span>
+              <h3>College Brochures &amp; Prospectus Design</h3>
+            </div>
+          </div>
+
+          <div class="brochures-grid">
+            <!-- Drishtikon PDF -->
+            <article class="brochure-card">
+              <div class="brochure-plate plate-drishtikon">
+                <div class="plate-top mono">
+                  <span>BROCHURE 01</span>
+                  <span>PDF · 7 PAGES</span>
+                </div>
+                <div class="plate-body">
+                  <span class="plate-org">Code Crew × DSSA · LTCE Navi Mumbai</span>
+                  <h4>Drishtikon</h4>
+                  <p>Data Visualization Hackathon — Event Guide, Rules &amp; Judging Rounds</p>
+                </div>
+                <div class="plate-bottom mono">
+                  <span>SEPT 24–25, 2025</span>
+                  <span>0.67 MB</span>
+                </div>
+              </div>
+              <div class="brochure-actions">
+                <div>
+                  <h3>Drishtikon Event Brochure</h3>
+                  <p>7-page hackathon dossier covering overview, schedule, Power BI / Tableau setup, rules, and
+                    round-by-round evaluation criteria.</p>
+                </div>
+                <div class="action-row">
+                  <button type="button" class="btn btn-paper-dark" data-open-pdf="assets/brochures/Drishtikon.pdf"
+                    data-pdf-title="Drishtikon — Data Visualization Hackathon (7 pages)" data-pdf-size="0.67 MB">
+                    Preview brochure
+                  </button>
+                  <a class="btn btn-paper-outline" href="assets/brochures/Drishtikon.pdf" target="_blank"
+                    rel="noopener">
+                    Open PDF ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- DSSA Sponsorship Prospectus PDF -->
+            <article class="brochure-card">
+              <div class="brochure-plate plate-dssa">
+                <div class="plate-top mono">
+                  <span>PROSPECTUS 02</span>
+                  <span>PDF · 11 PAGES</span>
+                </div>
+                <div class="plate-body">
+                  <span class="plate-org">Data Science Students Association</span>
+                  <h4>DSSA Sponsorship Prospectus</h4>
+                  <p>Official Partnership Deck &amp; Event Collaboration Collateral</p>
+                </div>
+                <div class="plate-bottom mono">
+                  <span>DESIGNED IN CANVA</span>
+                  <span>30.9 MB</span>
+                </div>
+              </div>
+              <div class="brochure-actions">
+                <div>
+                  <h3>DSSA Sponsorship Prospectus</h3>
+                  <p>11-page committee sponsorship deck prepared for outreach and brand collaborations during my term as
+                    Creative Vice President.</p>
+                </div>
+                <div class="action-row">
+                  <button type="button" class="btn btn-paper-dark"
+                    data-open-pdf="assets/brochures/DSSA Sponsorship Prospectus.pdf"
+                    data-pdf-title="DSSA Sponsorship Prospectus (11 pages)" data-pdf-size="30.9 MB">
+                    Preview PDF
+                  </button>
+                  <a class="btn btn-paper-outline" href="assets/brochures/DSSA Sponsorship Prospectus.pdf" download>
+                    Download (30.9 MB)
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: ABOUT & TOOLKIT -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-left reveal">
+          <p class="eyebrow mono">04 / About &amp; Toolkit</p>
+          <h2>Short-form focus.<br /><em>Design range.</em></h2>
+          <div class="about-facts">
+            <div>
+              <span class="mono">ROLE</span>
+              <strong>Freelance Video Editor &amp; Creative</strong>
+            </div>
+            <div>
+              <span class="mono">LEADERSHIP</span>
+              <strong>Creative Vice President, DSSA (LTCE)</strong>
+            </div>
+            <div>
+              <span class="mono">LOCATION</span>
+              <strong>Maharashtra, India</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right reveal">
+          <p class="about-lead">I'm Rimjhim Chauhan — a video editor who takes raw footage from creators and businesses
+            and turns it into clear, watchable vertical content.</p>
+          <p>I've edited talking-head reels, jewelry retail promos, and product teasers alongside designing social
+            carousels and multi-page print collateral. As Creative Vice President of my college's Data Science Students
+            Association (DSSA), I also led event promotions, visual direction, and sponsorship brochures.</p>
+          <p>I work comfortably from briefs, feedback notes, and repeatable templates — and I'm actively looking to grow
+            into music-led and artist-focused video editing.</p>
+
+          <div class="toolkit-groups">
+            <div class="toolkit-row">
+              <span class="mono">VIDEO EDITING</span>
+              <div class="chips">
+                <span>CapCut</span>
+                <span>DaVinci Resolve</span>
+                <span>VN</span>
+                <span>InShot</span>
+                <span>Instagram Edits</span>
+              </div>
+            </div>
+            <div class="toolkit-row">
+              <span class="mono">DESIGN</span>
+              <div class="chips">
+                <span>Canva</span>
+                <span>Carousel Systems</span>
+                <span>Event Brochures</span>
+              </div>
+            </div>
+            <div class="toolkit-row">
+              <span class="mono">AUDIO &amp; AI</span>
+              <div class="chips">
+                <span>ElevenLabs</span>
+                <span>AI-assisted workflows</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-top reveal">
+          <p class="eyebrow mono">05 / Get In Touch</p>
+          <h2>Hiring a video editor<br />or planning a <em>shoot?</em></h2>
+          <p class="contact-sub">Send over the brief, role details, or a sample clip — happy to discuss full-time,
+            internship, or freelance editing work.</p>
+
+          <div class="contact-cta-row">
+            <a class="btn btn-primary" href="mailto:rimjhim.chauhan.st@gmail.com?subject=Video%20Editor%20Opportunity">
+              <span>Email Rimjhim</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+              </svg>
+            </a>
+            <button class="btn btn-ghost" type="button" id="contactCopyEmail" data-copy="rimjhim.chauhan.st@gmail.com">
+              <span>Copy email address</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div>
+            <span class="mono">EMAIL</span>
+            <a href="mailto:rimjhim.chauhan.st@gmail.com">rimjhim.chauhan.st@gmail.com</a>
+          </div>
+          <div>
+            <span class="mono">INSTAGRAM</span>
+            <a href="https://www.instagram.com/_jiyaa_25/" target="_blank" rel="noopener">@jiyaa_25 ↗</a>
+            <a href="https://www.instagram.com/rimjhimmmlosttheplot/" target="_blank"
+              rel="noopener">@rimjhimmmlostttheplot ↗</a>
+          </div>
+          <div>
+            <span class="mono">BASED IN</span>
+            <p>Maharashtra, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono">© 2026 Rimjhim Chauhan</span>
+      <span class="mono muted">Video Editor · Short-Form &amp; Visual Design</span>
+      <a class="mono" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- MODAL 1: Cinema Reel Player -->
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel video-modal-panel">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close video player">✕</button>
+
+      <div class="video-modal-layout">
+        <div class="video-stage">
+          <video id="modalVideo" controls playsinline preload="metadata"></video>
+          <div class="video-fallback" id="videoFallback" hidden>
+            <img id="fallbackPoster" src="" alt="" />
+            <div class="video-fallback-msg">
+              <span class="mono">CODEC NOTE · HEVC (H.265)</span>
+              <p>This browser couldn't decode the inline HEVC preview directly. You can download the original MP4 to
+                play it locally.</p>
+              <a id="fallbackDownload" class="btn btn-primary" href="#" download>Download MP4</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="video-sidebar">
+          <span class="mono eyebrow" id="modalIndex">REEL 01 / 04</span>
+          <h3 id="modalTitle">Creator Hook &amp; Caption Cut</h3>
+          <p id="modalDesc" class="modal-desc"></p>
+
+          <dl class="modal-specs mono">
+            <div>
+              <dt>DURATION</dt>
+              <dd id="modalDuration">00:32</dd>
+            </div>
+            <div>
+              <dt>RESOLUTION</dt>
+              <dd id="modalRes">1080 × 1920</dd>
+            </div>
+            <div>
+              <dt>FRAME RATE</dt>
+              <dd id="modalFps">30 FPS</dd>
+            </div>
+            <div>
+              <dt>FILE SIZE</dt>
+              <dd id="modalSize">24.2 MB</dd>
+            </div>
+          </dl>
+
+          <div class="speed-control">
+            <span class="mono">SPEED</span>
+            <div class="speed-btns" id="speedBtns">
+              <button type="button" data-speed="0.75">0.75×</button>
+              <button type="button" class="is-active" data-speed="1">1×</button>
+              <button type="button" data-speed="1.25">1.25×</button>
+              <button type="button" data-speed="1.5">1.5×</button>
+            </div>
+          </div>
+
+          <div class="modal-nav">
+            <button type="button" class="btn btn-ghost" id="modalPrev">← Previous</button>
+            <button type="button" class="btn btn-ghost" id="modalNext">Next →</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Full-Resolution Image / Carousel Lightbox -->
+  <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Full resolution image viewer" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel image-modal-panel">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close image viewer">✕</button>
+      <div class="lightbox-frame">
+        <button type="button" class="lightbox-arrow prev" id="lbPrev" aria-label="Previous slide" hidden>←</button>
+        <img id="lightboxImg" src="" alt="" />
+        <button type="button" class="lightbox-arrow next" id="lbNext" aria-label="Next slide" hidden>→</button>
+      </div>
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <span class="mono" id="lightboxCounter"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PDF Brochure Preview -->
+  <div class="modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel pdf-modal-panel">
+      <div class="pdf-toolbar">
+        <div>
+          <span class="mono eyebrow" id="pdfModalSize">PDF</span>
+          <h3 id="pdfModalTitle">Brochure Preview</h3>
+        </div>
+        <div class="pdf-toolbar-actions">
+          <a id="pdfOpenTab" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Open in tab ↗</a>
+          <a id="pdfDownload" class="btn btn-primary" href="#" download>Download</a>
+          <button type="button" class="modal-close inline-close" data-close-modal
+            aria-label="Close PDF preview">✕</button>
+        </div>
+      </div>
+      <iframe id="pdfFrame" title="PDF document preview" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
